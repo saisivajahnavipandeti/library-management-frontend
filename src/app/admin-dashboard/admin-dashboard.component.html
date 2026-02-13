@@ -1,0 +1,96 @@
+<div style="max-width:900px; margin:auto;">
+
+    <h2 style="margin-bottom:20px;">Admin Dashboard</h2>
+  
+    <!-- ADD BOOK FORM -->
+    <form
+      [formGroup]="form"
+      (ngSubmit)="addBook()"
+      style="
+        display:flex;
+        gap:10px;
+        margin-bottom:30px;
+        align-items:center;
+      "
+    >
+      <input
+        type="text"
+        placeholder="Book title"
+        formControlName="title"
+        style="
+          flex:2;
+          padding:10px;
+          border:1px solid #ccc;
+          border-radius:6px;
+        "
+      />
+  
+      <input
+        type="text"
+        placeholder="Author"
+        formControlName="author"
+        style="
+          flex:2;
+          padding:10px;
+          border:1px solid #ccc;
+          border-radius:6px;
+        "
+      />
+  
+      <button
+        type="submit"
+        style="
+          padding:10px 16px;
+          border:none;
+          border-radius:6px;
+          background:#111;
+          color:white;
+          cursor:pointer;
+          font-weight:600;
+        "
+      >
+        Add Book
+      </button>
+    </form>
+  
+    <!-- BOOK LIST -->
+    <table
+      style="
+        width:100%;
+        border-collapse:collapse;
+        background:white;
+        box-shadow:0 4px 10px rgba(0,0,0,0.05);
+      "
+    >
+      <thead>
+        <tr style="background:#f0f0f0;">
+          <th style="padding:12px; text-align:left;">Title</th>
+          <th style="padding:12px; text-align:left;">Author</th>
+          <th style="padding:12px; text-align:left;">Status</th>
+        </tr>
+      </thead>
+  
+      <tbody>
+        <tr *ngFor="let book of books" style="border-top:1px solid #eee;">
+          <td style="padding:12px;">{{ book.title }}</td>
+          <td style="padding:12px;">{{ book.author }}</td>
+          <td style="padding:12px;">
+            <span
+              [style.color]="book.available ? 'green' : 'red'"
+              style="font-weight:600;"
+            >
+              {{ book.available ? 'Available' : 'Borrowed' }}
+            </span>
+          </td>
+        </tr>
+  
+        <tr *ngIf="books.length === 0">
+          <td colspan="3" style="padding:20px; text-align:center; color:#777;">
+            No books added yet
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  
+  </div>
+  

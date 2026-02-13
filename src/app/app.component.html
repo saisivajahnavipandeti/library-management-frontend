@@ -1,0 +1,44 @@
+<!-- Top Navigation -->
+<nav style="
+  height:60px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 24px;
+  background:#111;
+  color:white;
+  font-weight:600;
+  letter-spacing:0.5px;
+">
+
+  <div style="font-size:20px;">
+    📚 LMS
+  </div>
+
+  <button 
+    *ngIf="isLoggedIn()" 
+    (click)="logout()"
+    style="
+      padding:8px 14px;
+      border:none;
+      background:#ff4757;
+      color:white;
+      cursor:pointer;
+      border-radius:6px;
+      font-weight:600;
+    "
+  >
+    Logout
+  </button>
+
+</nav>
+
+
+<!-- Main App Area -->
+<div style="
+  padding:30px;
+  background:#f5f6fa;
+  min-height:calc(100vh - 60px);
+">
+  <router-outlet></router-outlet>
+</div>

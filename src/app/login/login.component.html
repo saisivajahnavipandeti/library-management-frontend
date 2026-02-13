@@ -1,0 +1,46 @@
+<div style="
+max-width:400px;
+margin:100px auto;
+padding:30px;
+background:white;
+border-radius:10px;
+box-shadow:0 6px 18px rgba(0,0,0,0.1);
+">
+
+  <h2>Login</h2>
+
+  <form [formGroup]="form" (ngSubmit)="login()">
+
+    <input
+      placeholder="Username"
+      formControlName="username"
+      style="width:100%; padding:10px; margin-top:15px;"
+    />
+
+    <input
+      type="password"
+      placeholder="Password"
+      formControlName="password"
+      style="width:100%; padding:10px; margin-top:10px;"
+    />
+
+    <button
+      style="
+      width:100%;
+      margin-top:20px;
+      padding:10px;
+      background:#111;
+      color:white;
+      border:none;
+      cursor:pointer;
+      ">
+      Login
+    </button>
+
+  </form>
+
+  <p style="color:red;" *ngIf="errorMsg">
+    {{ errorMsg }}
+  </p>
+
+</div>
